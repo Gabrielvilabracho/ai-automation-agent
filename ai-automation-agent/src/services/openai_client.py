@@ -1,8 +1,25 @@
+"""
+Módulo para interactuar con la API de OpenAI.
+
+Este módulo proporciona funciones para comunicarse con OpenAI GPT
+y obtener respuestas a prompts de texto.
+"""
+
+import openai
 from openai import OpenAI
 from utils.config import validate_api_key
 
 
 def ask_gpt(prompt):
+    """
+    Envía un prompt a GPT y retorna la respuesta.
+
+    Args:
+        prompt (str): El texto del prompt a enviar a GPT
+
+    Returns:
+        str: La respuesta de GPT, o None si hay un error
+    """
     try:
         api_key = validate_api_key()
         client = OpenAI(api_key=api_key)
@@ -15,6 +32,6 @@ def ask_gpt(prompt):
     except ValueError as e:
         print(f"Error de configuración: {e}")
         return None
-    except Exception as e:
+    except (openai.APIError, openai.APIConnectionError, openai.RateLimitError) as e:
         print(f"Error al comunicarse con OpenAI: {e}")
         return None
